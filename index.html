@@ -319,7 +319,7 @@
       height: 100%;
       object-fit: cover;
       background: #080809;
-      opacity: 0;
+      opacity: 1;
       transition: opacity 0.45s var(--ease);
     }
 
@@ -1120,7 +1120,7 @@
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="auto"
             ></video>
             <div class="slate" aria-hidden="true">
               <div class="slate-top"><span>16:9</span><span>01 / 05</span></div>
@@ -1151,7 +1151,7 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="auto"
               ></video>
               <div class="slate" aria-hidden="true">
                 <div class="slate-top"><span>16:9</span><span>02 / 05</span></div>
@@ -1178,7 +1178,7 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="auto"
               ></video>
               <div class="slate" aria-hidden="true">
                 <div class="slate-top"><span>16:9</span><span>03 / 05</span></div>
@@ -1205,7 +1205,7 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="auto"
               ></video>
               <div class="slate" aria-hidden="true">
                 <div class="slate-top"><span>16:9</span><span>04 / 05</span></div>
@@ -1232,7 +1232,7 @@
                 muted
                 loop
                 playsinline
-                preload="metadata"
+                preload="auto"
               ></video>
               <div class="slate" aria-hidden="true">
                 <div class="slate-top"><span>16:9</span><span>05 / 05</span></div>
@@ -1507,7 +1507,7 @@
         var entry = { el: player, video: video, badge: badge, loaded: false, visible: false };
         list.push(entry);
 
-        video.addEventListener("loadeddata", function () {
+        video.addEventListener("canplay", function () {
           entry.loaded = true;
           player.classList.add("has-media");
           if (entry.visible) playSafe(video);
@@ -1555,7 +1555,6 @@
             var match = list.find(function (item) { return item.el === io.target; });
             if (!match) return;
             match.visible = io.isIntersecting;
-            if (!match.loaded) return;
             if (io.isIntersecting) {
               playSafe(match.video);
             } else {
